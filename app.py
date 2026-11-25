@@ -34,17 +34,24 @@ data = json.load(pokedex)
 
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 
-search_name = input("Enter a pokemon name: ").strip().lower()
-found = False
-for pokemon in data:
-    eng_name = pokemon["name"]["english"]
-    if search_name in eng_name.lower():
-        print(eng_name)
-        found = True
-if not found:
-    print("Pokemon not found.")
+# search_name = input("Enter a pokemon name: ").strip().lower()
+# found = False
+# for pokemon in data:
+#     eng_name = pokemon["name"]["english"]
+#     if search_name in eng_name.lower():
+#         print(eng_name)
+#         found = True
+# if not found:
+#     print("Pokemon not found.")
 
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 
-# moves = open("./moves.json", encoding="utf8")
-# moves_data = json.load(moves)
+moves = open("./moves.json", encoding="utf8")
+moves_data = json.load(moves)
+
+search_name = input("Enter a pokemon name: ").strip().lower()
+
+for pokemon in data:
+    if search_name == pokemon["name"]["english"].lower():
+        move_types = pokemon["type"]
+        print(move_types)
