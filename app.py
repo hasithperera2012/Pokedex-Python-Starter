@@ -49,9 +49,15 @@ data = json.load(pokedex)
 moves = open("./moves.json", encoding="utf8")
 moves_data = json.load(moves)
 
-search_name = input("Enter a pokemon name: ").strip().lower()
+search_name = input("Enter a pokemon name: ").lower()
 
 for pokemon in data:
     if search_name == pokemon["name"]["english"].lower():
-        move_types = pokemon["type"]
-        print(move_types)
+        pokemon_types = pokemon["type"]
+        print(pokemon_types)
+
+for move in moves_data:
+    for pokemontype in pokemon_types:
+        if pokemontype == move["type"]:
+            print(move["ename"])
+        
